@@ -2,26 +2,30 @@
 
 This repository implements automated security practices based on the GitHub Global Security Advisory Database.
 
-## Recent Critical and High Severity Advisories (as of Oct 2026)
+## Recent Critical and High Severity Advisories (as of 2026-12-26)
 
-- **Wasmtime (Rust)**: GHSA-897f-g5gm-fmxm / CVE-2026-115889 - Critical miscompilation leading to sandbox escape. Upgrade to v36.0.19+ or v43+.
-- **Pillow (Python/pip)**: Heap buffer overflow in FlashPix JPEG decoding. Critical code execution. Update Pillow.
-- **virtualenv (pip)**: Multiple high severity prompt injection issues in activation scripts. Upgrade to 21.14.9+.
-- **Vite (npm)**: Several high severity arbitrary file read and path bypass issues in older versions (<8.x). Upgrade recommended.
-- **Bun (npm)**: Compromised root certificates. Upgrade to 1.4.4+.
+### Critical
+- **AbstractIntegratedModule** (GHSA-cj6c-8r52-wgg4 / CVE-2026-97386): Pickle loads pre-auth RCE. Fixed in 0.8.2+.
+- **OpenAM XACML** (GHSA-f4gj-9m66-8rcx / CVE-2026-63468): RCE via policy import. Fixed in 16.1.2+.
+- **OpenAM Groovy** (GHSA-5hgj-6j53-p729 / CVE-2026-62261): Sandbox escape. Fixed in 16.1.2+.
+- **pnpm v12** (GHSA-jg5c-8mvg-5wph): Path traversal in global-virtual-store. Upgrade recommended.
+
+### High
+- **WsgiDAV** (GHSA-wm65-64rq-rh8r / CVE-2026-55560): Symlink escape. Fixed in 4.3.5+.
+- **OpenClaw**: Multiple issues (credential override, FS race, cron RCE, etc.). Upgrade to 2026.8.1+.
 
 ## Implemented Measures
 
-1. Dependabot configurations pushed to key private repositories (GreenMan-PoS, mgsn-site) for weekly dependency updates.
-2. SECURITY.md policies added.
-3. Branch protection attempted (requires GitHub Pro for private repos).
-4. Ongoing monitoring of global advisories for npm, pip, and other ecosystems used.
+1. Dependabot configurations in key repositories for dependency scanning.
+2. SECURITY.md policies.
+3. Continuous monitoring via private tracking repository (global-security-advisories).
+4. Guidance on enabling secret scanning, push protection, branch protection, and 2FA.
 
 ## Next Steps
 
-- Enable Dependabot alerts in repository settings if not automatic.
-- Review and upgrade vulnerable packages (e.g., vite).
-- Consider making critical repos public or upgrading plan for advanced rulesets.
-- Regularly check https://github.com/advisories
+- Review Dependabot alerts across repositories.
+- Apply patches for critical packages if in use.
+- Monitor https://github.com/advisories regularly.
+- For public repos, consider `gh secure --yes` after installing the extension.
 
 Stay secure by keeping dependencies updated and reviewing advisories.
